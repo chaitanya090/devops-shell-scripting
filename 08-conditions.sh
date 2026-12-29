@@ -1,9 +1,9 @@
 #!/bin/bash
 
-NUMBER=10
+NUMBER=4
 
-if [ $NUMBER -eq 10 ]; then
-    echo "The number is 10"
+if [ $NUMBER -lt 10 ]; then
+    echo "The number is less than 10"
 else
-    echo "The number is not 10"
+    echo "The number is not less than 10"
 fi
