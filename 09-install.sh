@@ -14,5 +14,5 @@ if [ $? -ne 0 ]; then
     echo "MySQL installed successfully"
     exit 1
 else
-    echo "MySQL installation failed"
+    echo "MySQL installation successful"
 fi
