@@ -5,7 +5,9 @@
 #echo "Time is: $TIMESTAMP"
 START_TIME=$(date +%s)
 
-sleep 25
+echo "Start time: $START_TIME"
+
+sleep 10
 
 END_TIME=$(date +%s)
 
