@@ -8,7 +8,7 @@ if [ $USERID -ne 0 ]; then
 fi
 
 echo "Installing MySQL"
-dnf install mysql-server -y
+dnf install mysql8.4-server -y
 
 if [ $? -ne 0 ]; then
     echo "MySQL installed successfully"
