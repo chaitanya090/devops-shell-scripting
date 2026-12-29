@@ -5,4 +5,4 @@ NUM2=linux
 
 sum=$((NUM1 + NUM2))
 
-echo "Sum is: $sum"
+echo "Sum = $sum"
