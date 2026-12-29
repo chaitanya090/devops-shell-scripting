@@ -7,12 +7,18 @@ if [ $USERID -ne 0 ]; then
     exit 1
 fi
 
-echo "Installing MySQL"
-dnf install mysql8.4 -y
+dnf list installed | grep mysql
 
-if [ $? -ne 0 ]; then
-    echo "MySQL installed successfully"
-    exit 1
+if [ $? -eq 0 ]; then
+    echo "MySQL is already installed"
 else
-    echo "MySQL installation successful"
+    echo "Installing MySQL"
+    dnf install mysql8.4 -y
+    
+    if [ $? -ne 0 ]; then
+         echo "MySQL installed successfully"
+        exit 1
+    else
+        echo "MySQL installation successful"
+    fi
 fi
