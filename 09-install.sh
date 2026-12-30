@@ -2,23 +2,39 @@
 
 USERID=$(id -u)
 
+# Check root access or not
 if [ $USERID -ne 0 ]; then
-    echo "You must run this script as root access"
+    echo "Please run this script with root access"
     exit 1
 fi
 
-dnf list installed | grep mysql
+# first arg -> what are you trying to install
+# second arg -> exit code
+VALIDATE(){
+    if [ $2 -ne 0 ]; then
+        echo "Installing $1 is ... FAILED"
+           exit 1
+    else
+        echo "Installing $1 is ... SUCCESS"
+    fi
+}
+
+# echo "I am continuing..."
+dnf list installed mysql
 
 if [ $? -eq 0 ]; then
-    echo "MySQL is already installed"
+    echo "MySQL is already installed ... SKIPPING"
 else
     echo "Installing MySQL"
-    dnf install mysql-server -y
-    
-    if [ $? -ne 0 ]; then
-         echo "MySQL installed successfully"
-        exit 1
-    else
-        echo "MySQL installation successful"
-    fi
+    dnf install mysql -y
+    VALIDATE MySQL $?
+fi
+
+dnf list installed nginx
+if [ $? -eq 0 ]; then
+    echo "nginx is already installed ... SKIPPING"
+else
+    echo "Installing nginx"
+    dnf install nginx -y
+    VALIDATE nginx $?
 fi
