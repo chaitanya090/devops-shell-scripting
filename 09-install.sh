@@ -13,7 +13,7 @@ if [ $? -eq 0 ]; then
     echo "MySQL is already installed"
 else
     echo "Installing MySQL"
-    dnf install mysql8.4 -y
+    dnf install mysql-server -y
     
     if [ $? -ne 0 ]; then
          echo "MySQL installed successfully"
